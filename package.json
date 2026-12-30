@@ -43,6 +43,7 @@
 	"dependencies": {
 		"@jitsi/robotjs": "^0.6.24",
 		"@vanilla-bean/components": "^7.11.0",
+		"@vanilla-bean/log": "^8.0.0",
 		"argi-cli": "^1.0.0",
 		"nanoid": "^6.0.2"
 	},

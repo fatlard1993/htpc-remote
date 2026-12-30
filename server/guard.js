@@ -1,5 +1,9 @@
 import { hostname } from 'os';
 
+import Log from '@vanilla-bean/log';
+
+const log = new Log({ tag: 'htpc-remote' });
+
 const IPV4 = /^\d{1,3}(\.\d{1,3}){3}$/;
 const machine = hostname().split('.')[0].toLowerCase();
 
@@ -42,17 +46,17 @@ export const handleMessage = (control, buffer, { simulate } = {}) => {
 	}
 
 	if (simulate) {
-		console.log('SIMULATE', { message, payload });
+		log('SIMULATE', { message, payload });
 
 		return true;
 	}
 
-	if (process.env.NODE_ENV === 'development') console.log({ message, payload });
+	if (process.env.NODE_ENV === 'development') log({ message, payload });
 
 	try {
 		control[message](payload);
 	} catch (error) {
-		console.error(error);
+		log.error(error);
 	}
 
 	return true;

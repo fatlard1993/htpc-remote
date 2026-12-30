@@ -1,9 +1,12 @@
 #!/usr/bin/env bun
 
 import { devConsole, handleExit } from '@vanilla-bean/components/app';
+import Log from '@vanilla-bean/log';
 import Argi from 'argi-cli';
 
 import server from './server';
+
+const log = new Log({ tag: 'htpc-remote' });
 
 handleExit();
 
@@ -19,7 +22,7 @@ const { options } = new Argi({
 	},
 });
 
-if (process.env.NODE_ENV === 'development') console.log('Options', options);
+if (process.env.NODE_ENV === 'development') log('Options', options);
 
 await server.init({ port: options.port, names: options.names, simulate: options.simulate });
 
